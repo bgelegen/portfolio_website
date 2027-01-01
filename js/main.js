@@ -39,7 +39,7 @@
           ${link(p)}
         </div>
         <div>
-          <div class="frame"><img src="${p.image}" width="${p.width}" height="${p.height}" alt="${x(p.alt)}" loading="lazy" decoding="async" /></div>
+          <img src="${p.image}" width="${p.width}" height="${p.height}" alt="${x(p.alt)}" loading="lazy" decoding="async" />
           ${tools(p.tech)}
           ${details(p)}
         </div>

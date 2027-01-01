@@ -22,7 +22,7 @@ Ardından `http://localhost:5501` adresini açın.
 | Portre | `assets/batuhan_gelegen.avif` (saydam arka planlı, sitede) ve `.jpg` (arama motorları için) |
 
 - `lead: true` olan projeler geniş, diğerleri "Diğer projeler" altında kart olarak gösterilir.
-- Bir dosyayı değiştirdiğinizde `index.html` içindeki `?v=210` sayısını artırın; ziyaretçiler böylece yeni sürümü görür.
+- Bir dosyayı değiştirdiğinizde `index.html` içindeki `?v=220` sayısını artırın; ziyaretçiler böylece yeni sürümü görür.
 - Dosyalar küçültülmeden yüklenir, ayrıca `.min` sürümü üretmeniz gerekmez.
 
 ## Teklif formu
