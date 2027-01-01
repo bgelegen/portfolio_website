@@ -19,10 +19,10 @@ Ardından `http://localhost:5501` adresini açın.
 | Diğer İngilizce metinler | `js/i18n.js` |
 | Renkler ve yazı tipleri | `css/styles.css`, en üstteki `:root` |
 | Özgeçmiş | `assets/Batuhan_Gelegen_CV.pdf` |
-| Portre | `assets/batuhan_gelegen.avif` ve `.jpg` |
+| Portre | `assets/batuhan_gelegen.avif` (saydam arka planlı, sitede) ve `.jpg` (arama motorları için) |
 
-- `image` alanı olan projeler geniş, olmayanlar "Diğer projeler" altında gösterilir.
-- Bir dosyayı değiştirdiğinizde `index.html` içindeki `?v=200` sayısını artırın; ziyaretçiler böylece yeni sürümü görür.
+- `lead: true` olan projeler geniş, diğerleri "Diğer projeler" altında kart olarak gösterilir.
+- Bir dosyayı değiştirdiğinizde `index.html` içindeki `?v=210` sayısını artırın; ziyaretçiler böylece yeni sürümü görür.
 - Dosyalar küçültülmeden yüklenir, ayrıca `.min` sürümü üretmeniz gerekmez.
 
 ## Teklif formu
