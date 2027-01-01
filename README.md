@@ -1,57 +1,34 @@
-# Batuhan Gelegen — Kişisel Portfolyo
+# Batuhan Gelegen: kişisel portfolyo
 
-Saf **HTML · CSS · JavaScript** ile geliştirilmiş, modern ve responsive kişisel portfolyo sitesi.
-3D sahne için **Three.js** (CDN), animasyonlar için saf CSS/JS kullanılır. Derleme (build) adımı yoktur.
+[batuhangelegen.dev](https://batuhangelegen.dev) sitesinin kaynak kodu. HTML, CSS ve JavaScript; derleme adımı ve dış bağımlılık yoktur.
 
-## 📁 Dosya Yapısı
+## Çalıştırma
 
-```
-Web/
-├── index.html              # Tüm bölümler + SVG ikon seti + tema scripti
-├── css/
-│   └── styles.css          # Tasarım sistemi (açık/koyu tema, responsive)
-├── js/
-│   ├── data.js             # ⭐ CV İÇERİĞİ — metinleri burada düzenleyin
-│   ├── main.js             # Etkileşimler (tema, menü, animasyon, form...)
-│   └── scene.js            # Three.js 3D hero sahnesi (+ 2D yedek)
-├── assets/
-│   └── Batuhan_Gelegen_CV.pdf
-└── README.md
+```bash
+python -m http.server 5501
 ```
 
-## ▶️ Çalıştırma
+Ardından `http://localhost:5501` adresini açın.
 
-- **Hızlı bakış:** `index.html`'e çift tıklayın. (3D sahne yerine otomatik 2D yedek çalışır.)
-- **Tam 3D deneyimi** (ES modülleri bir sunucu gerektirir): bu klasörde bir terminal açıp:
-  ```bash
-  python -m http.server 5500
-  ```
-  Sonra tarayıcıda `http://localhost:5500` adresini açın.
-  (VS Code "Live Server" eklentisi de kullanılabilir.)
+## İçeriği düzenleme
 
-## ✏️ İçeriği Düzenleme
-
-Neredeyse tüm metin ve veriler **`js/data.js`** dosyasındadır:
-
-| Değişken | İçerik |
+| Ne | Nerede |
 |---|---|
-| `typedWords` | Hero'daki yazı animasyonu satırları |
-| `techMarquee` | Kayan teknoloji şeridi |
-| `skillGroups` | Yetenekler ve seviyeleri |
-| `projects` | Projeler (açıklama, teknolojiler, `github`/`demo` linkleri) |
-| `certificates` | Sertifikalar ve `verifyUrl` doğrulama linkleri |
-| `experiences` | Deneyim/zaman çizelgesi |
+| Projeler, deneyim, yetkinlikler (iki dil yan yana) | `js/data.js` |
+| Diğer Türkçe metinler, iletişim bilgileri, SEO etiketleri | `index.html` |
+| Diğer İngilizce metinler | `js/i18n.js` |
+| Renkler ve yazı tipleri | `css/styles.css`, en üstteki `:root` |
+| Özgeçmiş | `assets/Batuhan_Gelegen_CV.pdf` |
+| Portre | `assets/batuhan_gelegen.avif` ve `.jpg` |
 
-İletişim bilgileri, isim ve sosyal medya linkleri `index.html` içindedir.
+- `image` alanı olan projeler geniş, olmayanlar "Diğer projeler" altında gösterilir.
+- Bir dosyayı değiştirdiğinizde `index.html` içindeki `?v=200` sayısını artırın; ziyaretçiler böylece yeni sürümü görür.
+- Dosyalar küçültülmeden yüklenir, ayrıca `.min` sürümü üretmeniz gerekmez.
 
-### Doldurulması gerekenler (`#` placeholder'lar)
-- GitHub & LinkedIn linkleri (`index.html`)
-- Proje `github` / `demo` linkleri (`js/data.js`)
-- Sertifika `verifyUrl` linkleri (`js/data.js`)
-- İsterseniz `projects` içine `image: "/assets/..."` ekleyerek gerçek ekran görüntüsü gösterebilirsiniz.
+## Teklif formu
 
-## 🎨 Renk / Tema
-Renkler `css/styles.css` en üstteki `:root` (açık) ve `html.dark` (koyu) değişkenlerinden yönetilir.
+Form [Web3Forms](https://web3forms.com) üzerinden e-posta gönderir. Gönderim sınırları `js/main.js` içindeki `LIMIT` değerleridir.
 
----
-HTML · CSS · JavaScript · Three.js ile geliştirildi.
+## Yazı tipleri
+
+Source Serif 4 ve Public Sans, SIL Open Font License ile `assets/fonts` içinde sunulur.
