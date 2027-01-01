@@ -7,10 +7,10 @@ window.PORTFOLIO = (function () {
   const L = (tr, en) => ({ tr, en: en === undefined ? tr : en });
 
   /* ---------------- PROJELER ----------------
-     `image` olan projeler geniş, olmayanlar alttaki listede gösterilir. */
+     `lead: true` olan projeler geniş, diğerleri alttaki kartlarda gösterilir. */
   const projects = [
     {
-      id: "hukuk-burosu",
+      id: "hukuk-burosu", lead: true,
       image: "assets/projects/hukuk.avif", width: 1440, height: 900,
       alt: L("Gelegen Hukuk Bürosu web sitesinin giriş sayfası", "Home page of the Gelegen Law Office website"),
       link: "https://gelegenhukuk.com", linkLabel: "gelegenhukuk.com",
@@ -32,7 +32,7 @@ window.PORTFOLIO = (function () {
       tech: [L("HTML"), L("CSS"), L("JavaScript"), L("SEO")],
     },
     {
-      id: "yer-kontrol-istasyonu",
+      id: "yer-kontrol-istasyonu", lead: true,
       image: "assets/projects/yer-kontrol.avif", width: 890, height: 528,
       alt: L("Yer kontrol istasyonu arayüzü: harita, uçuş göstergeleri ve komut paneli", "Ground control station interface: map, flight instruments and command panel"),
       title: L("Yer kontrol istasyonu", "Ground control station"),
@@ -54,6 +54,7 @@ window.PORTFOLIO = (function () {
     },
     {
       id: "tubitak-2209a",
+      image: "assets/projects/siniflandirma.svg",
       title: L("Yapay zekâ ile hedef sınıflandırma", "Target classification with AI"),
       period: L("Kasım 2025 – Devam ediyor", "November 2025 – Present"),
       summary: L("TÜBİTAK 2209-A desteğiyle yürüttüğüm araştırma projesi. Simülasyonda üretilen sensör verisinden gerçek ve sahte hedefleri ayıran, ardından öncelik sırasına koyan bir model geliştiriyorum.",
@@ -67,8 +68,9 @@ window.PORTFOLIO = (function () {
       tech: [L("Python"), L("ROS"), L("Gazebo"), L("Makine öğrenmesi", "Machine learning")],
     },
     {
-      id: "otonom-gorev",
-      title: L("Otonom uçuş görev algoritması", "Autonomous flight mission algorithm"),
+      id: "otonom-kamikaze",
+      image: "assets/projects/kamikaze.svg",
+      title: L("Otonom kamikaze algoritması", "Autonomous kamikaze algorithm"),
       period: L("Eylül 2025 – Ağustos 2026", "September 2025 – August 2026"),
       summary: L("TEKNOFEST'in kamikaze görevi için, sunucudan gelen koordinata göre yaklaşma, dalış ve pas geçme aşamalarını kendi başına yöneten görev yazılımı.",
                  "Mission software for TEKNOFEST's kamikaze task that runs the approach, dive and go-around phases on its own from coordinates sent by the server."),
@@ -82,6 +84,7 @@ window.PORTFOLIO = (function () {
     },
     {
       id: "portfolyo",
+      image: "assets/projects/portfolyo.svg",
       title: L("Kişisel portfolyo sitesi", "Personal portfolio website"),
       period: L("Temmuz 2026 – Eylül 2026", "July 2026 – September 2026"),
       link: "https://github.com/bgelegen/portfolio_website", linkLabel: L("Kaynak kodu", "Source code"),
@@ -124,7 +127,7 @@ window.PORTFOLIO = (function () {
         },
         {
           role: L("Yazılım Mühendisi ve Takım Kaptanı", "Software Engineer and Team Captain"),
-          period: L("Eylül 2026 – Devam ediyor", "September 2026 – Present"),
+          period: L("Eylül 2026 – Devam ediyor", "September 2026 – Present"), current: true,
           desc: L("43 kişilik takımın kaptanıyım; dört ayrı yarışmaya yönelik proje geliştirme süreçlerine liderlik ediyorum.", "Captain of a 43-person team, leading project development for four separate competitions."),
           points: [
             L("Alt takım kaptanlarıyla düzenli toplantılar yaparak departmanlar arası koordinasyonu sağlıyorum.", "Coordinate departments through regular meetings with sub-team captains."),
@@ -139,7 +142,7 @@ window.PORTFOLIO = (function () {
       about: L("Samsun Üniversitesi öğrenci topluluğu", "Student society at Samsun University"),
       roles: [{
         role: L("Topluluk Başkanı", "President"),
-        period: L("Eylül 2026 – Devam ediyor", "September 2026 – Present"),
+        period: L("Eylül 2026 – Devam ediyor", "September 2026 – Present"), current: true,
         desc: L("75 kişilik topluluğun başkanıyım; her bölümden öğrenciye açık eğitim, söyleşi ve teknik geziler düzenliyoruz.", "President of a 75-member society that runs training, talks and technical visits open to students of every department."),
         points: [
           L("Etkinliklerin planlanmasına ve yürütülmesine liderlik ediyorum.", "Lead the planning and running of events."),
@@ -153,7 +156,7 @@ window.PORTFOLIO = (function () {
       about: L("Deneyap Teknoloji Atölyeleri", "Deneyap Technology Workshops"),
       roles: [{
         role: L("Sen Geleceksin Bursiyeri", "Sen Geleceksin Scholar"),
-        period: L("Ocak 2026 – Devam ediyor", "January 2026 – Present"),
+        period: L("Ocak 2026 – Devam ediyor", "January 2026 – Present"), current: true,
         desc: L("Burs programı kapsamında öğrencilere teknik eğitim ve mentorluk veriyorum.", "I teach and mentor students as part of the scholarship programme."),
         points: [
           L("Temel programlama ve teknoloji üzerine uygulamalı eğitimler veriyorum.", "Give hands-on training in basic programming and technology."),
@@ -180,32 +183,32 @@ window.PORTFOLIO = (function () {
   /* ---------------- YETKİNLİKLER ---------------- */
   const skills = [
     {
-      title: L("Web ve mobil geliştirme", "Web and mobile development"),
+      icon: "web", title: L("Web ve mobil geliştirme", "Web and mobile development"),
       desc: L("Kurumsal siteler ve uygulamalar: tasarım, geliştirme, hız ve arama motoru görünürlüğü.", "Corporate sites and applications: design, development, speed and search visibility."),
       tools: [L("JavaScript"), L("TypeScript"), L("React"), L("Flutter"), L("HTML/CSS"), L("Three.js"), L("Firebase"), L("FastAPI"), L("SEO")],
     },
     {
-      title: L("Yazılım geliştirme", "Software development"),
+      icon: "code", title: L("Yazılım geliştirme", "Software development"),
       desc: L("Masaüstü uygulamaları, haberleşme altyapısı ve algoritmalar.", "Desktop applications, communication layers and algorithms."),
       tools: [L("Python"), L("C/C++"), L("C#"), L("Nesne yönelimli programlama", "Object-oriented programming"), L("Veri yapıları ve algoritmalar", "Data structures and algorithms"), L("Git/GitHub"), L("Linux")],
     },
     {
-      title: L("Yapay zekâ ve görüntü işleme", "AI and image processing"),
+      icon: "vision", title: L("Yapay zekâ ve görüntü işleme", "AI and image processing"),
       desc: L("Görüntüden tespit, sınıflandırma ve model eğitimi.", "Detection from images, classification and model training."),
       tools: [L("Makine öğrenmesi", "Machine learning"), L("Görüntü işleme", "Image processing"), L("OpenCV")],
     },
     {
-      title: L("Arayüz ve görsel tasarım", "Interface and visual design"),
+      icon: "design", title: L("Arayüz ve görsel tasarım", "Interface and visual design"),
       desc: L("Ekran tasarımından afiş ve sosyal medya içeriğine kadar.", "From screen design to posters and social media content."),
       tools: [L("Figma"), L("Adobe Photoshop"), L("Qt Designer")],
     },
     {
-      title: L("Simülasyon ve otonom sistemler", "Simulation and autonomous systems"),
+      icon: "drone", title: L("Simülasyon ve otonom sistemler", "Simulation and autonomous systems"),
       desc: L("Sensör benzetimi, görev planlama ve yer istasyonu yazılımları.", "Sensor emulation, mission planning and ground station software."),
       tools: [L("ROS/Gazebo"), L("Mission Planner"), L("QGroundControl")],
     },
     {
-      title: L("Ekip yönetimi ve eğitim", "Team leadership and teaching"),
+      icon: "team", title: L("Ekip yönetimi ve eğitim", "Team leadership and teaching"),
       desc: L("Takım kaptanlığı, topluluk başkanlığı ve öğrenci mentorluğu.", "Team captain, society president and student mentor."),
       tools: [L("Proje planlama", "Project planning"), L("Koordinasyon", "Coordination"), L("Mentorluk", "Mentoring"), L("Etkinlik yönetimi", "Event management")],
     },

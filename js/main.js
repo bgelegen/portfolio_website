@@ -28,7 +28,7 @@
   const link = (p) => (p.link ? `<a class="link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${x(p.linkLabel)}</a>` : "");
 
   function render() {
-    $("#projects-lead").innerHTML = projects.filter((p) => p.image).map((p) => `
+    $("#projects-lead").innerHTML = projects.filter((p) => p.lead).map((p) => `
       <article class="case" id="${p.id}">
         <div class="case__text">
           <h3>${x(p.title)}</h3>
@@ -38,15 +38,16 @@
           </dl>
           ${link(p)}
         </div>
-        <div class="case__media">
-          <img src="${p.image}" width="${p.width}" height="${p.height}" alt="${x(p.alt)}" loading="lazy" />
+        <div>
+          <div class="frame"><img src="${p.image}" width="${p.width}" height="${p.height}" alt="${x(p.alt)}" loading="lazy" decoding="async" /></div>
           ${tools(p.tech)}
           ${details(p)}
         </div>
       </article>`).join("");
 
-    $("#projects-more").innerHTML = projects.filter((p) => !p.image).map((p) => `
-      <article id="${p.id}">
+    $("#projects-more").innerHTML = projects.filter((p) => !p.lead).map((p) => `
+      <article class="card" id="${p.id}">
+        <img src="${p.image}" width="640" height="320" alt="" loading="lazy" decoding="async" />
         <h4>${x(p.title)}</h4>
         <p class="date">${x(p.period)}</p>
         <p>${x(p.summary)}</p>
@@ -58,11 +59,11 @@
     $("#exp-list").innerHTML = experiences.map((e) => `
       <article class="org">
         <div class="org__head">
-          ${e.logo ? `<img src="${e.logo}" width="44" height="44" alt="" loading="lazy"${e.mono ? ' class="mono"' : ""} />` : ""}
+          ${e.logo ? `<img src="${e.logo}" width="44" height="44" alt="" loading="lazy" decoding="async"${e.mono ? ' class="mono"' : ""} />` : ""}
           <div><h3>${x(e.org)}</h3><p>${x(e.about)}</p></div>
         </div>
-        <div class="org__roles">${e.roles.map((r) => `
-          <div class="role">
+        <div>${e.roles.map((r) => `
+          <div class="role${r.current ? " is-current" : ""}">
             <div class="role__top"><h4>${x(r.role)}</h4><p class="date">${x(r.period)}</p></div>
             <p>${x(r.desc)}</p>
             <ul class="points">${list(r.points)}</ul>
@@ -71,7 +72,7 @@
       </article>`).join("");
 
     $("#skill-list").innerHTML = skills.map((s) => `
-      <div class="skill"><h3>${x(s.title)}</h3><p>${x(s.desc)}</p>${tools(s.tools)}</div>`).join("");
+      <div class="skill"><svg aria-hidden="true"><use href="#i-${s.icon}"/></svg><h3>${x(s.title)}</h3><p>${x(s.desc)}</p>${tools(s.tools)}</div>`).join("");
   }
 
   /* ---------- Dil ---------- */
@@ -108,6 +109,26 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); burger.focus(); }
   });
+
+  /* ---------- Sayfa içi bağlantılar: adres çubuğuna # eklenmez ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const el = a && document.getElementById(a.hash.slice(1));
+    if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+  });
+
+  /* ---------- Menüde bulunulan bölümü işaretle ---------- */
+  const links = $$("a", menu);
+  const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const a = links.find((l) => l.hash === "#" + e.target.id);
+    if (a) a.classList.toggle("is-here", e.isIntersecting);
+  }), { rootMargin: "-45% 0px -54%" });
+  $$("main section[id]").forEach((s) => spy.observe(s));
 
   /* ---------- Teklif formu ---------- */
   const form = $("#offer-form"), submit = $("#f-submit"), status = $("#f-status");
@@ -208,5 +229,5 @@
   $("#year").textContent = new Date().getFullYear();
   applyLang();
   // İçerik JS ile çizildiği için #projects gibi bağlantılarda konumu yeniden uygula
-  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView({ behavior: "instant" }); }
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); window.history.replaceState(null, "", location.pathname + location.search); }
 })();
